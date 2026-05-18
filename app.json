@@ -1,0 +1,81 @@
+{
+  "expo": {
+    "name": "Vibranium Vault",
+    "slug": "vibranium-vault",
+    "version": "0.0.1",
+    "orientation": "portrait",
+    "owner": "nedunchezhiyan_m",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "scheme": "securevault",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1a1a2e"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.securevault.app",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Use Face ID to unlock your password vault"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1a1a2e"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.securevault.app",
+      "permissions": [
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-sqlite",
+        {
+          "enableFTS": true
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "Allow SecureVault to use Face ID to unlock your vault"
+        }
+      ],
+      "expo-web-browser",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow SecureVault to use Face ID to unlock your vault"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow SecureVault to use the camera to scan QR codes for 2FA setup"
+        }
+      ],
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "285a99bb-5d8d-4d5a-91fc-6647743f2f1b"
+      }
+    }
+  }
+}

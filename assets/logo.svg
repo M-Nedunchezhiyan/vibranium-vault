@@ -1,0 +1,203 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+
+    <!-- App background gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#1C0A38"/>
+      <stop offset="60%" stop-color="#0A0514"/>
+      <stop offset="100%" stop-color="#05020D"/>
+    </radialGradient>
+
+    <!-- Central energy glow -->
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#4C1D95" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#05020D" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Diamond border gradient (silver → purple → gold) -->
+    <linearGradient id="diamondBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#E2E8F0"/>
+      <stop offset="35%"  stop-color="#C084FC"/>
+      <stop offset="65%"  stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+
+    <!-- Claw gradient top → bottom -->
+    <linearGradient id="clawGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#DDD6FE"/>
+      <stop offset="30%"  stop-color="#C084FC"/>
+      <stop offset="70%"  stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+
+    <!-- Gold accent gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+
+    <!-- Outer silver ring gradient -->
+    <linearGradient id="silverRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#CBD5E1" stop-opacity="0.6"/>
+      <stop offset="50%"  stop-color="#A855F7" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#64748B" stop-opacity="0.3"/>
+    </linearGradient>
+
+    <!-- Purple glow blur -->
+    <filter id="glowSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Strong glow for claws -->
+    <filter id="glowStrong" x="-80%" y="-30%" width="260%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Gold glow -->
+    <filter id="glowGold" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Clip to rounded square (iOS icon shape) -->
+    <clipPath id="appIcon">
+      <rect width="1024" height="1024" rx="224"/>
+    </clipPath>
+
+  </defs>
+
+  <!-- ── BACKGROUND ── -->
+  <g clip-path="url(#appIcon)">
+    <rect width="1024" height="1024" fill="url(#bgGrad)"/>
+
+    <!-- Ambient energy cloud -->
+    <ellipse cx="512" cy="480" rx="420" ry="390" fill="url(#centerGlow)"/>
+
+    <!-- ── OUTER DECORATIVE RINGS ── -->
+    <!-- Thin silver outer ring -->
+    <circle cx="512" cy="512" r="456" stroke="url(#silverRing)" stroke-width="1.5" fill="none"/>
+    <!-- Subtle purple ring -->
+    <circle cx="512" cy="512" r="440" stroke="#A855F7" stroke-width="0.8" fill="none" opacity="0.25"/>
+
+    <!-- ── MAIN DIAMOND SHAPE ── -->
+    <!-- Outer diamond (larger, subtle fill) -->
+    <path d="M512 118 L902 512 L512 906 L122 512 Z"
+          fill="#0B0620"
+          stroke="url(#diamondBorder)"
+          stroke-width="3.5"
+          filter="url(#glowSoft)"/>
+
+    <!-- Inner diamond ring (energy trace) -->
+    <path d="M512 220 L806 512 L512 804 L218 512 Z"
+          fill="none"
+          stroke="#A855F7"
+          stroke-width="1.2"
+          opacity="0.5"
+          filter="url(#glowSoft)"/>
+
+    <!-- Innermost diamond (very subtle, tight) -->
+    <path d="M512 310 L718 512 L512 714 L306 512 Z"
+          fill="none"
+          stroke="#7C3AED"
+          stroke-width="0.8"
+          opacity="0.35"/>
+
+    <!-- ── VIBRANIUM ENERGY ORB (center backdrop) ── -->
+    <circle cx="512" cy="512" r="172"
+            fill="#0D0520"
+            stroke="#6D28D9"
+            stroke-width="1.5"
+            opacity="0.9"/>
+
+    <!-- ── THREE PANTHER CLAW MARKS ── -->
+    <!--
+      Three slightly curved claw slashes emanating from ~y:295 to ~y:730
+      Outer two angle outward, centre stays vertical.
+      Each is a closed tapered path (wide at centre, sharp at tips).
+    -->
+
+    <!-- LEFT CLAW -->
+    <path d="
+      M 432 298
+      C 422 360 414 440 418 520
+      C 421 590 428 650 442 726
+      C 444 736 446 740 448 740
+      C 452 740 454 736 454 726
+      C 444 654 440 592 438 522
+      C 436 442 444 362 456 298
+      Z"
+      fill="url(#clawGrad)"
+      filter="url(#glowStrong)"/>
+
+    <!-- CENTER CLAW (slightly taller/wider = dominant) -->
+    <path d="
+      M 500 278
+      C 496 355 494 440 496 524
+      C 498 598 504 658 514 730
+      C 515 742 517 746 520 746
+      C 523 746 525 742 526 730
+      C 534 660 540 598 540 524
+      C 540 440 538 355 532 278
+      Z"
+      fill="url(#clawGrad)"
+      filter="url(#glowStrong)"/>
+
+    <!-- RIGHT CLAW -->
+    <path d="
+      M 568 298
+      C 580 362 588 442 586 522
+      C 584 592 580 654 570 726
+      C 570 736 572 740 576 740
+      C 578 740 580 736 582 726
+      C 596 650 603 590 606 520
+      C 610 440 602 360 592 298
+      Z"
+      fill="url(#clawGrad)"
+      filter="url(#glowStrong)"/>
+
+    <!-- ── GOLD CROWN APEX ── -->
+    <!-- Top diamond point accent -->
+    <path d="M512 118 L528 164 L512 150 L496 164 Z"
+          fill="url(#goldGrad)"
+          filter="url(#glowGold)"/>
+
+    <!-- Gold pip at top diamond vertex -->
+    <circle cx="512" cy="120" r="10"
+            fill="url(#goldGrad)"
+            filter="url(#glowGold)"/>
+
+    <!-- Small side vertex pips (silver) -->
+    <circle cx="900" cy="512" r="6" fill="#CBD5E1" opacity="0.5" filter="url(#glowSoft)"/>
+    <circle cx="512" cy="904" r="6" fill="#CBD5E1" opacity="0.5" filter="url(#glowSoft)"/>
+    <circle cx="124" cy="512" r="6" fill="#CBD5E1" opacity="0.5" filter="url(#glowSoft)"/>
+
+    <!-- ── WAKANDAN MICRO PATTERNS ── -->
+    <!-- Four small triangle notches on diamond edges (top-right, bottom-right, bottom-left, top-left) -->
+    <!-- top-right edge midpoint: ~(707, 315) -->
+    <path d="M707 315 L720 302 L720 330 Z" fill="#A855F7" opacity="0.45"/>
+    <!-- bottom-right edge midpoint: ~(707, 708) -->
+    <path d="M707 709 L720 695 L720 722 Z" fill="#A855F7" opacity="0.45"/>
+    <!-- bottom-left edge midpoint: ~(317, 708) -->
+    <path d="M317 709 L304 695 L304 722 Z" fill="#A855F7" opacity="0.45"/>
+    <!-- top-left edge midpoint: ~(317, 315) -->
+    <path d="M317 315 L304 302 L304 330 Z" fill="#A855F7" opacity="0.45"/>
+
+    <!-- Corner accent lines on diamond outer -->
+    <line x1="512" y1="118" x2="512" y2="175" stroke="#F59E0B" stroke-width="2" opacity="0.5"/>
+
+  </g>
+</svg>
